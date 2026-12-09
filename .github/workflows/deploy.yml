@@ -1,0 +1,13 @@
+name: Deploy to Cloudflare
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  trigger-cloudflare-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Workers build
+        run: curl -fsS -X POST "${{ secrets.CF_DEPLOY_HOOK_URL }}"

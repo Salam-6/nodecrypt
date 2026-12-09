@@ -10,4 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Cloudflare Workers build
-        run: curl -fsS -X POST "${{ secrets.CF_DEPLOY_HOOK_URL }}"
+        run: |
+          status=$(curl -sS -X POST -o response.txt -w "%{http_code}" "${{ secrets.CF_DEPLOY_HOOK_URL }}")
+          echo "HTTP status: $status"
+          cat response.txt
+          test "$status" -lt 400
